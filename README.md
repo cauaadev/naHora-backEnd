@@ -4,14 +4,9 @@ API multi-tenant de agendamento para negócios que trabalham com horário marcad
 
 ## Arquitetura
 
-```mermaid
-flowchart LR
-    A[Cliente final] -->|página pública /public/slug| B[API Spring Boot]
-    C[Dono / Profissional] -->|JWT| B
-    B --> D[(MySQL)]
-    E[Flyway] -->|migrations| D
-    B -.->|hospedada em| F[AWS EC2]
-```
+<p align="center">
+  <img src="docs/arquitetura.svg" alt="Arquitetura da naHora API" width="100%"/>
+</p>
 
 Camadas: `controller` → `service` → `repository`, com DTOs e MapStruct para converter entidades, validação com Bean Validation e um `GlobalExceptionHandler` para respostas de erro padronizadas.
 
